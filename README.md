@@ -31,7 +31,7 @@
 
 - 后端：Java 21、Spring Boot 3.3.5、MyBatis-Plus 3.5.9、Spring Security + JWT、MySQL 8.0
 - 前端：Vue 3、Vite 6、Element Plus、Axios
-- 版本管理：Git（按阶段提交，提交历史保留需求—设计—实现全过程；可关联 GitHub 远程仓库托管）
+- 版本管理：Git + GitHub 托管（<https://github.com/hhhan123321/clothes-trace-system>），按阶段提交，提交历史保留需求—设计—实现全过程；推送与日常操作见 `docs/GITHUB-推送指南.md`
 
 ## 四、环境与运行
 

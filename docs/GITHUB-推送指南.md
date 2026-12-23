@@ -1,7 +1,7 @@
 # GitHub 推送与日常 Git 操作指南
 
 > 适用环境：Windows + 已安装的 Git + 本项目 `clothes-trace-system`
-> 当前状态：本地 Git 仓库已初始化，位于 `main` 分支，已有 10 次分阶段提交，`.gitignore` 已配置；**尚未关联远程仓库**。
+> 当前状态：已关联并推送至 <https://github.com/hhhan123321/clothes-trace-system>，位于 `main` 分支，`.gitignore` 已配置；本地与远程保持同步。
 
 ---
 
