@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.clothes.mapper.BatchMapper">
+
+    <select id="traceDown" resultType="java.util.Map">
+        WITH RECURSIVE trace_down AS (
+            SELECT b.id, b.batch_no, b.status, b.weight_kg, b.quantity, b.created_at,
+                   0 AS depth, CAST(b.batch_no AS CHAR(600)) AS path
+            FROM batch b
+            WHERE b.batch_no = #{batchNo} AND b.deleted = 0
+            UNION ALL
+            SELECT c.id, c.batch_no, c.status, c.weight_kg, c.quantity, c.created_at,
+                   t.depth + 1, CONCAT(t.path, ' -&gt; ', c.batch_no)
+            FROM batch_lineage l
+            JOIN trace_down t ON l.parent_batch_id = t.id
+            JOIN batch c ON l.child_batch_id = c.id AND c.deleted = 0
+            WHERE t.depth &lt; 10
+        )
+        SELECT id, batch_no AS batchNo, status, weight_kg AS weightKg,
+               quantity, created_at AS createdAt, depth, path
+        FROM trace_down
+        ORDER BY depth, id
+    </select>
+
+    <select id="traceUp" resultType="java.util.Map">
+        WITH RECURSIVE trace_up AS (
+            SELECT b.id, b.batch_no, b.status, b.weight_kg, b.quantity, b.created_at,
+                   0 AS depth, CAST(b.batch_no AS CHAR(600)) AS path
+            FROM batch b
+            WHERE b.batch_no = #{batchNo} AND b.deleted = 0
+            UNION ALL
+            SELECT p.id, p.batch_no, p.status, p.weight_kg, p.quantity, p.created_at,
+                   t.depth + 1, CONCAT(p.batch_no, ' -&gt; ', t.path)
+            FROM batch_lineage l
+            JOIN trace_up t ON l.child_batch_id = t.id
+            JOIN batch p ON l.parent_batch_id = p.id AND p.deleted = 0
+            WHERE t.depth &lt; 10
+        )
+        SELECT id, batch_no AS batchNo, status, weight_kg AS weightKg,
+               quantity, created_at AS createdAt, depth, path
+        FROM trace_up
+        ORDER BY depth, id
+    </select>
+
+    <select id="selectForUpdate" resultType="com.example.clothes.domain.Batch">
+        SELECT * FROM batch WHERE id = #{id} AND deleted = 0 FOR UPDATE
+    </select>
+
+</mapper>
