@@ -16,11 +16,13 @@ public class SysUser {
     private String passwordHash;
     private String realName;
     private String phone;
+    private String email;
     private String orgType;
     private Long orgId;
     private Integer status;
     @TableLogic
     private Integer deleted;
+    private LocalDateTime lastLoginAt;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

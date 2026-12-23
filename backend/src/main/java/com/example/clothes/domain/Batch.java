@@ -23,6 +23,7 @@ public class Batch {
     private Integer originType;
     private Long pointId;
     private Long donorId;
+    private Long workOrderId;
     private Long categoryId;
     private String gradeCode;
     private BigDecimal weightKg;

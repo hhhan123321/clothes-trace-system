@@ -35,3 +35,21 @@ INSERT INTO dict_item (dict_type, dict_code, dict_name, sort_order) VALUES
 ('EXCEPTION_REASON', 'WEIGHT_DIFF', '入库复称差异超阈值', 1),
 ('EXCEPTION_REASON', 'DAMAGE_IN_TRANSIT', '运输途中受损', 2),
 ('EXCEPTION_REASON', 'SIGN_DIFF', '签收数量差异', 3);
+
+INSERT INTO item_tag (tag_code, tag_name, tag_type, sort_order) VALUES
+('CAT_TOPS', '上衣', 'CATEGORY', 1),
+('CAT_PANTS', '裤装', 'CATEGORY', 2),
+('CAT_COATS', '外套', 'CATEGORY', 3),
+('CAT_KIDS', '童装', 'CATEGORY', 4),
+('MAT_COTTON', '纯棉', 'MATERIAL', 5),
+('MAT_WOOL', '羊毛', 'MATERIAL', 6),
+('MAT_DENIM', '牛仔', 'MATERIAL', 7),
+('GRADE_A', '成色良好', 'GRADE', 8),
+('GRADE_B', '轻微磨损', 'GRADE', 9),
+('USE_WINTER', '冬季保暖', 'USE', 10),
+('USE_REMAKE', '适合改造', 'USE', 11);
+
+INSERT INTO news_category (category_code, category_name, sort_order) VALUES
+('POLICY', '环保政策', 1),
+('TIPS', '回收小贴士', 2),
+('STORY', '公益故事', 3);
