@@ -95,6 +95,24 @@ public class BatchService {
         return String.format("%s%03d", head, (count == null ? 0 : count) + 1);
     }
 
+    /** 感谢信编号独立按 thank_letter 表最大序号递增，避免重复实名登记时与历史编号冲突 */
+    private String generateThankLetterNo() {
+        String head = "THK-" + LocalDate.now().format(DATE_FMT) + "-DON-";
+        ThankLetter last = thankLetterMapper.selectOne(new LambdaQueryWrapper<ThankLetter>()
+                .likeRight(ThankLetter::getLetterNo, head)
+                .orderByDesc(ThankLetter::getLetterNo)
+                .last("LIMIT 1"));
+        int next = 1;
+        if (last != null && last.getLetterNo() != null && last.getLetterNo().startsWith(head)) {
+            try {
+                next = Integer.parseInt(last.getLetterNo().substring(head.length())) + 1;
+            } catch (NumberFormatException ignored) {
+                next = 1;
+            }
+        }
+        return String.format("%s%03d", head, next);
+    }
+
     public Long currentOperatorId() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         if (auth == null || auth.getName() == null) return null;
@@ -189,7 +207,7 @@ public class BatchService {
             batch.setDonorId(donor.getId());
             batchMapper.updateById(batch);
 
-            String letterNo = generateBatchNo("THK", "DON");
+            String letterNo = generateThankLetterNo();
             ThankLetter letter = new ThankLetter();
             letter.setLetterNo(letterNo);
             letter.setBatchId(batch.getId());
